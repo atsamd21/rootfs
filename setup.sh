@@ -86,7 +86,26 @@ SocksPort 9060
 ControlPort 9061
 '
 
-chroot $rootfs /bin/bash -c "apt-get update && apt-get install -y openjdk-21-jre-headless --fix-missing && apt-get install -y tor && apt-get autoremove --purge -y && apt-get clean && apt-get autoclean && echo '$torrc' > /etc/tor/torrc && rm -rf /var/lib/apt/lists/*"
+resolv='
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+nameserver 10.0.2.3
+'
+
+hosts='
+# IPv4.
+127.0.0.1   localhost.localdomain localhost
+
+# IPv6.
+::1         localhost.localdomain localhost ip6-localhost ip6-loopback
+fe00::0     ip6-localnet
+ff00::0     ip6-mcastprefix
+ff02::1     ip6-allnodes
+ff02::2     ip6-allrouters
+ff02::3     ip6-allhosts
+'
+
+chroot $rootfs /bin/bash -c "apt-get update && apt-get install -y openjdk-21-jre-headless --fix-missing && apt-get install -y tor && apt-get autoremove --purge -y && apt-get clean && apt-get autoclean && echo '$torrc' > /etc/tor/torrc && rm -rf /var/lib/apt/lists/* && echo '$resolv' > /etc/resolv.conf && echo '$hosts' > /etc/hosts"
 
 sudo umount "$rootfs/proc"
 sudo umount "$rootfs/sys"
