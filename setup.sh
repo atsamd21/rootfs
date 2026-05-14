@@ -84,6 +84,11 @@ export DEBCONF_NONINTERACTIVE_SEEN=true
 torrc='
 SocksPort 9060
 ControlPort 9061
+
+HiddenServiceEnableIntroDoSDefense 1
+HiddenServicePoWDefensesEnabled 1
+HiddenServicePoWQueueRate 5
+HiddenServicePoWQueueBurst 25
 '
 
 resolv='
