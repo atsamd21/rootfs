@@ -110,7 +110,7 @@ ff02::2     ip6-allrouters
 ff02::3     ip6-allhosts
 '
 
-chroot $rootfs /bin/bash -c "apt-get update && apt-get install -y openjdk-21-jre-headless --fix-missing && apt-get install -y apt-transport-https && apt-get install -y gnupg && echo \"deb [signed-by=/usr/share/keyrings/deb.torproject.org-keyring.gpg] https://deb.torproject.org/torproject.org noble main\" | tee /etc/apt/sources.list.d/tor.sources && wget -qO- https://deb.torproject.org/torproject.org/A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89.asc | gpg --dearmor | tee /usr/share/keyrings/deb.torproject.org-keyring.gpg >/dev/null && apt-get update && apt-get install tor deb.torproject.org-keyring && apt-get autoremove --purge -y && apt-get clean && apt-get autoclean && echo '$torrc' > /etc/tor/torrc && rm -rf /var/lib/apt/lists/* && echo '$resolv' > /etc/resolv.conf && echo '$hosts' > /etc/hosts"
+chroot $rootfs /bin/bash -c "apt-get update && apt-get install -y openjdk-21-jre-headless --fix-missing && apt-get install -y wget && apt-get install -y apt-transport-https && apt-get install -y gnupg && echo \"deb [signed-by=/usr/share/keyrings/deb.torproject.org-keyring.gpg] https://deb.torproject.org/torproject.org noble main\" | tee /etc/apt/sources.list.d/tor.sources && wget -qO- https://deb.torproject.org/torproject.org/A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89.asc | gpg --dearmor | tee /usr/share/keyrings/deb.torproject.org-keyring.gpg >/dev/null && apt-get update && apt-get install tor deb.torproject.org-keyring && apt-get autoremove --purge -y && apt-get clean && apt-get autoclean && echo '$torrc' > /etc/tor/torrc && rm -rf /var/lib/apt/lists/* && echo '$resolv' > /etc/resolv.conf && echo '$hosts' > /etc/hosts"
 
 sudo umount "$rootfs/proc"
 sudo umount "$rootfs/sys"
